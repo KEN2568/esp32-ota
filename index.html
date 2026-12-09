@@ -1,14 +1,297 @@
 <!doctype html>
 <html lang="th">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ESP32 Installer</title>
-  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดตั้งเฟิร์มแวร์ ESP32</title>
+<meta name="description" content="แฟลชเฟิร์มแวร์ลงบอร์ด ESP32 ผ่านเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรมเพิ่ม">
+<meta name="theme-color" content="#0b2b26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+  :root {
+    --mask: #0b2b26;        /* solder mask */
+    --mask-deep: #071c19;
+    --mask-raised: #11403a;
+    --copper: #d9b15b;      /* gold pad */
+    --copper-dim: #8a7240;
+    --silk: #edf2ef;        /* silkscreen */
+    --silk-dim: #9fb7b0;
+    --led: #3da9fc;         /* blue status LED */
+    --warn: #ffb4a2;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(61,169,252,.10), transparent 60%),
+      var(--mask-deep);
+    color: var(--silk);
+    font-family: "IBM Plex Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  main { max-width: 680px; margin: 0 auto; padding: 56px 20px 72px; }
+
+  /* ---------- hero ---------- */
+  .board {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin-bottom: 28px;
+  }
+  .board .pcb { fill: var(--mask); stroke: var(--copper-dim); stroke-width: 2; }
+  .board .shield { fill: #1b2a28; stroke: #3a4a47; stroke-width: 2; }
+  .board .pad { fill: var(--copper); }
+  .board .trace { stroke: var(--copper-dim); stroke-width: 2; fill: none; }
+  .board .led-glow { fill: var(--led); opacity: .22; }
+  .board .led { fill: var(--led); }
+  .board .led, .board .led-glow { animation: heartbeat 3.2s infinite; }
+  @keyframes heartbeat {
+    0%, 8%, 20%, 100% { opacity: .25; }
+    4%, 14% { opacity: 1; }
+  }
+
+  h1 {
+    margin: 0 0 8px;
+    font-size: clamp(30px, 6vw, 40px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .lead { margin: 0 0 28px; color: var(--silk-dim); max-width: 34em; }
+
+  /* ---------- install panel ---------- */
+  .panel {
+    background: var(--mask);
+    border: 1px solid var(--mask-raised);
+    border-radius: 14px;
+    padding: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 20px;
+  }
+  .panel .meta { flex: 1 1 200px; min-width: 0; }
+  .panel .meta strong { display: block; font-weight: 600; }
+  .panel .meta span { color: var(--silk-dim); font-size: 15px; }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    color: #1d1503;
+    background: var(--copper);
+    padding: 12px 26px;
+    border-radius: 10px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.35);
+    transition: transform .12s ease, background-color .12s ease;
+  }
+  .btn:hover { background: #e6c070; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible,
+  summary:focus-visible { outline: 3px solid var(--led); outline-offset: 3px; }
+
+  /* ซ่อนข้อความเตือนไว้ก่อน จนกว่าปุ่มติดตั้งจะโหลดเสร็จและเลือกแสดงเอง */
+  esp-web-install-button:not(:defined) [slot="unsupported"],
+  esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
+
+  .notice {
+    margin: 0;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: rgba(255,180,162,.10);
+    border: 1px solid rgba(255,180,162,.35);
+    color: var(--warn);
+    font-size: 15px;
+  }
+
+  /* ---------- steps ---------- */
+  h2 { margin: 48px 0 18px; font-size: 22px; line-height: 1.3; font-weight: 600; }
+  ol.steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  ol.steps::before {            /* copper trace linking the steps */
+    content: "";
+    position: absolute;
+    left: 15px; top: 16px; bottom: 16px;
+    width: 2px;
+    background: var(--copper-dim);
+    opacity: .6;
+  }
+  ol.steps li { position: relative; padding: 0 0 22px 52px; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ol.steps .pin {
+    position: absolute; left: 0; top: 0;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--copper);
+    color: #1d1503;
+    font-weight: 700;
+    display: grid; place-items: center;
+    box-shadow: 0 0 0 5px var(--mask-deep);
+  }
+  ol.steps b { display: block; font-weight: 600; }
+  ol.steps p { margin: 2px 0 0; color: var(--silk-dim); font-size: 16px; }
+  kbd {
+    font: inherit; font-size: .9em; font-weight: 600;
+    background: var(--mask-raised);
+    border: 1px solid var(--copper-dim);
+    border-radius: 6px;
+    padding: 1px 8px;
+    color: var(--silk);
+  }
+
+  /* ---------- troubleshooting ---------- */
+  details {
+    border-top: 1px solid var(--mask-raised);
+    padding: 4px 0;
+  }
+  details:last-of-type { border-bottom: 1px solid var(--mask-raised); }
+  summary {
+    cursor: pointer;
+    padding: 14px 4px;
+    font-weight: 500;
+    list-style: none;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "";
+    width: 9px; height: 9px;
+    border-right: 2px solid var(--copper);
+    border-bottom: 2px solid var(--copper);
+    transform: rotate(45deg);
+    transition: transform .18s ease;
+    flex: none;
+    margin-right: 4px;
+  }
+  details[open] summary::after { transform: rotate(-135deg); }
+  details .answer { padding: 0 4px 16px; color: var(--silk-dim); font-size: 16px; }
+  details .answer p { margin: 0 0 8px; }
+  details .answer p:last-child { margin: 0; }
+
+  footer { margin-top: 44px; color: var(--silk-dim); font-size: 14px; }
+
+  @media (max-width: 480px) {
+    main { padding-top: 36px; }
+    .btn { width: 100%; }
+    .panel { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .board .led, .board .led-glow { animation: none; opacity: 1; }
+    * { transition: none !important; }
+  }
+</style>
 </head>
-<body style="font-family: sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px;">
+<body>
+<main>
+
+  <svg class="board" viewBox="0 0 300 150" role="img" aria-label="ภาพวาดบอร์ด ESP32 พร้อมไฟ LED สีน้ำเงินที่กำลังกระพริบ">
+    <rect class="pcb" x="6" y="6" width="288" height="138" rx="14"/>
+    <rect class="shield" x="46" y="30" width="116" height="90" rx="6"/>
+    <path class="trace" d="M162 62 H214 V40 H266"/>
+    <path class="trace" d="M162 88 H236 V112 H266"/>
+    <path class="trace" d="M46 62 H24"/>
+    <path class="trace" d="M46 88 H24"/>
+    <circle class="pad" cx="24" cy="62" r="5"/>
+    <circle class="pad" cx="24" cy="88" r="5"/>
+    <circle class="pad" cx="266" cy="40" r="5"/>
+    <circle class="pad" cx="266" cy="112" r="5"/>
+    <circle class="led-glow" cx="190" cy="125" r="13"/>
+    <rect class="led" x="184" y="120" width="12" height="10" rx="2"/>
+  </svg>
+
   <h1>ติดตั้งเฟิร์มแวร์ ESP32</h1>
-  <p>เสียบบอร์ดด้วยสาย USB แล้วกดปุ่มด้านล่าง (ใช้ Chrome หรือ Edge)</p>
-  <esp-web-install-button manifest="manifest.json"></esp-web-install-button>
+  <p class="lead">เสียบบอร์ดเข้าคอมด้วยสาย USB แล้วกดติดตั้งได้เลย ทุกอย่างทำผ่านเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรมเพิ่ม</p>
+
+  <section class="panel" aria-label="ติดตั้ง">
+    <div class="meta">
+      <strong id="fw-name">เฟิร์มแวร์ล่าสุด</strong>
+      <span id="fw-version">ใช้ Chrome หรือ Edge บนคอมพิวเตอร์</span>
+    </div>
+    <esp-web-install-button manifest="manifest.json">
+      <button slot="activate" class="btn" type="button">ติดตั้งลงบอร์ด</button>
+      <p slot="unsupported" class="notice">เบราว์เซอร์นี้ยังแฟลชบอร์ดไม่ได้ ให้เปิดหน้านี้ใน Chrome หรือ Edge บนคอมพิวเตอร์ (Safari และ Firefox ไม่รองรับ)</p>
+      <p slot="not-allowed" class="notice">ต้องเปิดหน้านี้ผ่านลิงก์ https:// ถึงจะติดตั้งได้</p>
+    </esp-web-install-button>
+  </section>
+
+  <h2>ขั้นตอนติดตั้ง</h2>
+  <ol class="steps">
+    <li>
+      <span class="pin">1</span>
+      <b>เสียบบอร์ดด้วยสาย USB</b>
+      <p>ใช้สายที่ส่งข้อมูลได้ สายชาร์จอย่างเดียวจะไม่เห็นบอร์ด และเสียบตรงเข้าเครื่อง ไม่ผ่านฮับ</p>
+    </li>
+    <li>
+      <span class="pin">2</span>
+      <b>กดปุ่ม “ติดตั้งลงบอร์ด” แล้วเลือกพอร์ต</b>
+      <p>เลือกรายการที่ชื่อ usbserial หรือ USB Serial จากนั้นกด Connect</p>
+    </li>
+    <li>
+      <span class="pin">3</span>
+      <b>กดยืนยัน แล้วรอจนขึ้นว่าสำเร็จ</b>
+      <p>ใช้เวลาประมาณ 1–3 นาที ห้ามถอดสายหรือปิดแท็บระหว่างติดตั้ง ถ้าค้างตอนเชื่อมต่อ ให้กดปุ่ม <kbd>BOOT</kbd> บนบอร์ดค้างไว้จนเริ่มเขียน</p>
+    </li>
+    <li>
+      <span class="pin">4</span>
+      <b>เปิดดูผลบนบอร์ด</b>
+      <p>ถ้าโค้ดมีไฟแจ้งอัพเดต ไฟ LED สีน้ำเงินจะกระพริบเมื่อติดตั้งสำเร็จ หลังติดตั้งปิดแท็บนี้ก่อนเปิด Serial Monitor เพื่อไม่ให้พอร์ตชนกัน</p>
+    </li>
+  </ol>
+
+  <h2>ติดตั้งไม่ผ่าน</h2>
+  <details>
+    <summary>ขึ้นว่า Failed to initialize</summary>
+    <div class="answer">
+      <p>บอร์ดยังไม่เข้าโหมดรับโปรแกรม ให้กดปุ่ม <kbd>BOOT</kbd> ค้างไว้ แล้วกดปุ่ม <kbd>EN</kbd> หนึ่งครั้ง ยังคงกด BOOT ต่อจนเริ่มเขียนข้อมูล แล้วค่อยปล่อย</p>
+    </div>
+  </details>
+  <details>
+    <summary>ขึ้นว่า Failed to open serial port</summary>
+    <div class="answer">
+      <p>มีโปรแกรมอื่นจับพอร์ตอยู่ ปิด Arduino IDE และ Serial Monitor ปิดแท็บ Chrome อื่นที่เคยเชื่อมต่อบอร์ด แล้วถอดสาย USB เสียบใหม่ ถ้ายังไม่หาย ให้ปิด Chrome ทั้งโปรแกรมแล้วเปิดใหม่</p>
+    </div>
+  </details>
+  <details>
+    <summary>ไม่เห็นพอร์ตในรายการ</summary>
+    <div class="answer">
+      <p>ลองเปลี่ยนสาย USB เป็นเส้นที่ส่งข้อมูลได้ และเปลี่ยนช่องเสียบ ถ้ายังไม่เห็น ให้ติดตั้งไดรเวอร์ตามชิปบนบอร์ด คือ CP210x หรือ CH340</p>
+    </div>
+  </details>
+  <details>
+    <summary>ขึ้นว่าโหลดเฟิร์มแวร์ไม่ได้ (404)</summary>
+    <div class="answer">
+      <p>ชื่อไฟล์ใน manifest.json ไม่ตรงกับไฟล์ที่อัพไว้ ตรวจว่าชื่อตรงกันทุกตัวอักษร และไม่มี .bin ซ้ำ หลังแก้ให้รอ 1–2 นาที แล้วกด Cmd + Shift + R (Windows: Ctrl + Shift + R) เพื่อล้างแคช</p>
+    </div>
+  </details>
+  <details>
+    <summary>ติดตั้งสำเร็จแล้วแต่บอร์ดไม่ทำงาน</summary>
+    <div class="answer">
+      <p>เปิด Serial Monitor ที่ 115200 baud แล้วกดปุ่ม EN ถ้าขึ้น flash read err ให้ export ไฟล์ใหม่ด้วย Flash Frequency 40MHz และ Flash Mode DIO แล้วติดตั้งอีกครั้ง</p>
+    </div>
+  </details>
+
+  <footer>เปิดด้วย Chrome หรือ Edge บนคอมพิวเตอร์ · ใช้ ESP Web Tools</footer>
+</main>
+
+<script>
+  // แสดงชื่อและเวอร์ชันจาก manifest.json (ถ้าโหลดไม่ได้ จะใช้ข้อความเดิมในหน้า)
+  fetch("manifest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (m) {
+      if (!m) return;
+      if (m.name) document.getElementById("fw-name").textContent = m.name;
+      if (m.version) document.getElementById("fw-version").textContent = "เวอร์ชัน " + m.version;
+    })
+    .catch(function () {});
+</script>
 </body>
 </html>
