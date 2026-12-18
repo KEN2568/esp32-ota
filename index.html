@@ -3,254 +3,246 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ติดตั้งเฟิร์มแวร์ ESP32</title>
+<title>ติดตั้งเฟิร์มแวร์ ESP32 | KEN Develop (Thailand)</title>
 <meta name="description" content="ติดตั้งเฟิร์มแวร์ลงอุปกรณ์ ESP32 ผ่านเว็บเบราว์เซอร์ ไม่ต้องติดตั้งโปรแกรมเพิ่ม">
-<meta name="theme-color" content="#dfe9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0b3470">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
   :root {
-    --blue: #0a84ff;
-    --blue-press: #0071e3;
-    --label: #101319;
-    --label-2: rgba(16,19,25,.66);
-    --label-3: rgba(16,19,25,.45);
-    --glass: rgba(255,255,255,.52);
-    --glass-strong: rgba(255,255,255,.72);
-    --glass-edge: rgba(255,255,255,.75);
-    --hairline: rgba(16,19,25,.09);
-    --shadow: 0 12px 40px rgba(40,60,120,.14), 0 2px 6px rgba(40,60,120,.06);
-    --bg-base: #e8eefb;
-    --blob-1: #9ec5ff;
-    --blob-2: #d3b8ff;
-    --blob-3: #a8f0d8;
-    --blob-4: #ffd2b3;
-    --notice-bg: rgba(255,159,10,.14);
-    --notice-ink: #8a4b00;
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --label: #f5f7fb;
-      --label-2: rgba(245,247,251,.72);
-      --label-3: rgba(245,247,251,.5);
-      --glass: rgba(40,46,66,.50);
-      --glass-strong: rgba(48,55,78,.72);
-      --glass-edge: rgba(255,255,255,.16);
-      --hairline: rgba(255,255,255,.10);
-      --shadow: 0 14px 44px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.25);
-      --bg-base: #0b1020;
-      --blob-1: #1c4fd1;
-      --blob-2: #6a3fd1;
-      --blob-3: #0f8f7a;
-      --blob-4: #c05a2a;
-      --notice-bg: rgba(255,159,10,.18);
-      --notice-ink: #ffd089;
-    }
+    --navy: #0b3470;
+    --blue: #006fbf;
+    --blue-2: #0a8ae6;
+    --gold: #d4a91f;
+    --gold-ink: #9a7508;
+    --ink: #0f2540;
+    --ink-2: #51627a;
+    --ink-3: #7b8aa0;
+    --line: #e3e9f3;
+    --soft: #f4f7fc;
+    --card: #ffffff;
+    --shadow: 0 24px 60px rgba(4, 22, 56, .34), 0 4px 12px rgba(4, 22, 56, .12);
+    --logo: url(data:image/png;base64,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);
+    /* สีของหน้าต่างติดตั้งของ ESP Web Tools */
+    --mdc-theme-primary: #006fbf;
+    --mdc-theme-on-primary: #fff;
+    --esp-tools-button-color: #006fbf;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
+  html { -webkit-text-size-adjust: 100%; background: #0b3470; }
+  /* พื้นหลังแบบตรึง ใช้ pseudo-element เพื่อให้ทำงานบนมือถือ (iOS ไม่รองรับ background-attachment: fixed) */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1;
+    background:
+      radial-gradient(60vmax 40vmax at 100% 0%, rgba(212,169,31,.22), transparent 60%),
+      radial-gradient(70vmax 50vmax at 0% 100%, rgba(10,138,230,.40), transparent 60%),
+      linear-gradient(165deg, #0b3470 0%, #05285c 45%, #0b3470 100%);
+  }
   body {
     margin: 0;
     min-height: 100vh;
-    color: var(--label);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "IBM Plex Sans Thai", system-ui, "Segoe UI", sans-serif;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "IBM Plex Sans Thai", "Segoe UI", system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.65;
-    background: var(--bg-base);
+    background: transparent;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* พื้นหลังไล่สีนุ่ม ให้กระจกมีอะไรให้หักเหแสง */
-  .backdrop { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .backdrop i {
-    position: absolute; border-radius: 50%;
-    filter: blur(70px); opacity: .85;
-  }
-  .backdrop i:nth-child(1) { width: 52vmax; height: 52vmax; left: -14vmax; top: -16vmax; background: var(--blob-1); }
-  .backdrop i:nth-child(2) { width: 46vmax; height: 46vmax; right: -16vmax; top: 6vmax; background: var(--blob-2); }
-  .backdrop i:nth-child(3) { width: 44vmax; height: 44vmax; left: 8vmax; bottom: -22vmax; background: var(--blob-3); }
-  .backdrop i:nth-child(4) { width: 34vmax; height: 34vmax; right: 4vmax; bottom: -14vmax; background: var(--blob-4); opacity: .6; }
-
-  /* ---------- glass ---------- */
-  .glass {
-    background: var(--glass);
-    -webkit-backdrop-filter: blur(28px) saturate(185%);
-    backdrop-filter: blur(28px) saturate(185%);
-    border: 1px solid var(--glass-edge);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.55), var(--shadow);
-  }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass { background: var(--glass-strong); }
-  }
-  @media (prefers-reduced-transparency: reduce) {
-    .glass { background: var(--glass-strong); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  }
-
-  /* ---------- floating nav ---------- */
-  .nav-wrap {
+  /* ---------- top bar ---------- */
+  .bar-wrap {
     position: sticky; top: 0; z-index: 10;
-    padding: max(14px, env(safe-area-inset-top)) 16px 0;
+    padding: max(12px, env(safe-area-inset-top)) 16px 0;
     display: flex; justify-content: center;
   }
-  .nav {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 9px 20px 9px 12px;
+  .bar {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 7px 22px 7px 10px;
     border-radius: 999px;
-    font-weight: 600; font-size: 16px;
+    background: rgba(255,255,255,.94);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    box-shadow: 0 10px 30px rgba(4,22,56,.28);
+    border: 1px solid rgba(212,169,31,.55);
+    font-weight: 600; font-size: 15px; color: var(--navy);
+    max-width: 100%;
   }
-  .nav .mark {
-    width: 30px; height: 30px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: linear-gradient(160deg, #3da0ff, #0a6cf0);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+  .bar .logo-mini { width: 46px; height: 30px; flex: none; background: var(--logo) center/contain no-repeat; }
+  .bar span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  main { max-width: 700px; margin: 0 auto; padding: 28px 16px 48px; }
+
+  /* ---------- card ---------- */
+  .card {
+    background: var(--card);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
   }
+  .card + .card { margin-top: 20px; }
 
-  main { max-width: 680px; margin: 0 auto; padding: 36px 16px 56px; }
-
+  /* ---------- hero ---------- */
+  .hero { text-align: center; padding: 30px 24px 28px; border-top: 5px solid var(--gold); }
+  .hero .logo { width: 190px; height: 126px; margin: 0 auto 6px; background: var(--logo) center/contain no-repeat; }
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--gold-ink);
+  }
   h1 {
     margin: 0 0 10px;
-    font-size: clamp(32px, 7vw, 44px);
-    line-height: 1.2;
-    font-weight: 700;
-    letter-spacing: -.02em;
+    font-size: clamp(26px, 6.2vw, 36px);
+    line-height: 1.25; font-weight: 700; letter-spacing: -.01em;
+    color: var(--navy);
   }
-  .lead { margin: 0 0 28px; color: var(--label-2); max-width: 32em; }
+  .lead { margin: 0 auto; max-width: 30em; color: var(--ink-2); font-size: 16.5px; }
 
-  /* ---------- grouped list (เหมือนหน้า Settings) ---------- */
-  .group { border-radius: 26px; overflow: hidden; }
-  .group + .group { margin-top: 18px; }
+  /* ---------- info rows ---------- */
   .row {
     display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
-    padding: 14px 20px;
-    border-top: 1px solid var(--hairline);
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
   }
   .row:first-child { border-top: 0; }
-  .row .k { color: var(--label-2); flex: none; }
-  .row .v { font-weight: 500; text-align: right; min-width: 0; }
+  .row .k { color: var(--ink-2); flex: none; }
+  .row .v { font-weight: 600; text-align: right; min-width: 0; color: var(--navy); }
 
-  .install { padding: 22px 20px 24px; border-top: 1px solid var(--hairline); text-align: center; }
-  .install .hint { margin: 12px 0 0; color: var(--label-3); font-size: 14px; }
+  .install {
+    padding: 24px 22px 26px;
+    text-align: center;
+    background: linear-gradient(180deg, var(--soft), #fff);
+    border-top: 1px solid var(--line);
+  }
+  .install .hint { margin: 14px 0 0; color: var(--ink-3); font-size: 14px; }
 
   .btn {
     appearance: none; border: 0; cursor: pointer;
-    font: inherit; font-weight: 600; font-size: 17px;
+    font: inherit; font-weight: 600; font-size: 17.5px;
     color: #fff;
-    min-width: 240px;
-    padding: 15px 36px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #3b9bff 0%, var(--blue) 55%, #0a6fe6 100%);
-    box-shadow:
-      inset 0 1.5px 0 rgba(255,255,255,.55),
-      inset 0 -1px 0 rgba(0,0,0,.12),
-      0 8px 22px rgba(10,132,255,.38);
+    min-width: 260px;
+    padding: 16px 40px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--blue-2) 0%, var(--blue) 45%, var(--navy) 100%);
+    box-shadow: 0 10px 24px rgba(0,80,160,.34), inset 0 1px 0 rgba(255,255,255,.35);
     transition: transform .14s ease, box-shadow .14s ease, filter .14s ease;
   }
-  .btn:hover { filter: brightness(1.05); }
-  .btn:active { transform: scale(.97); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.4), 0 4px 12px rgba(10,132,255,.3); }
-  .btn:focus-visible, summary:focus-visible { outline: 3px solid rgba(10,132,255,.55); outline-offset: 3px; }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: scale(.98); box-shadow: 0 4px 12px rgba(0,80,160,.3); }
+  .btn:focus-visible, summary:focus-visible { outline: 3px solid rgba(212,169,31,.8); outline-offset: 3px; }
 
   /* ซ่อนข้อความเตือนไว้ก่อน จนกว่าปุ่มติดตั้งจะโหลดเสร็จและเลือกแสดงเอง */
   esp-web-install-button:not(:defined) [slot="unsupported"],
   esp-web-install-button:not(:defined) [slot="not-allowed"] { display: none; }
 
   .notice {
-    margin: 0; padding: 13px 16px;
-    border-radius: 18px;
-    background: var(--notice-bg);
-    color: var(--notice-ink);
+    margin: 0; padding: 14px 16px;
+    border-radius: 14px;
+    background: #fff8e0;
+    border: 1px solid #ecd27a;
+    border-left: 5px solid var(--gold);
+    color: #5a4400;
     font-size: 15px; text-align: left;
   }
 
   /* ---------- sections ---------- */
   h2 {
-    margin: 40px 6px 12px;
-    font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: -.01em;
+    margin: 0;
+    padding: 20px 22px 6px;
+    font-size: 19px; line-height: 1.3; font-weight: 700;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
   }
-  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  h2::before { content: ""; width: 5px; height: 20px; border-radius: 3px; background: var(--gold); }
+
+  ol.steps { margin: 0; padding: 4px 0 6px; list-style: none; counter-reset: step; }
   ol.steps li {
     counter-increment: step;
     position: relative;
-    padding: 16px 20px 16px 66px;
-    border-top: 1px solid var(--hairline);
+    padding: 14px 22px 14px 70px;
+    border-top: 1px solid var(--line);
   }
   ol.steps li:first-child { border-top: 0; }
   ol.steps li::before {
     content: counter(step);
-    position: absolute; left: 20px; top: 16px;
-    width: 30px; height: 30px; border-radius: 50%;
+    position: absolute; left: 22px; top: 15px;
+    width: 32px; height: 32px; border-radius: 50%;
     display: grid; place-items: center;
-    font-weight: 600; font-size: 15px; color: #fff;
-    background: linear-gradient(160deg, #3da0ff, #0a6cf0);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,.5);
+    font-weight: 700; font-size: 15px; color: #fff;
+    background: linear-gradient(135deg, var(--blue-2), var(--navy));
+    box-shadow: 0 4px 10px rgba(0,80,160,.3);
   }
-  ol.steps b { display: block; font-weight: 600; }
-  ol.steps p { margin: 2px 0 0; color: var(--label-2); font-size: 16px; }
+  ol.steps b { display: block; font-weight: 600; color: var(--navy); }
+  ol.steps p { margin: 2px 0 0; color: var(--ink-2); font-size: 16px; }
   kbd {
     font: inherit; font-size: .88em; font-weight: 600;
     padding: 1px 9px; border-radius: 8px;
-    background: var(--glass-strong);
-    border: 1px solid var(--hairline);
-    box-shadow: 0 1px 0 var(--hairline);
+    background: var(--soft);
+    border: 1px solid #cfd9e8;
+    box-shadow: 0 1px 0 #cfd9e8;
+    color: var(--navy);
   }
 
-  details { border-top: 1px solid var(--hairline); }
-  details:first-child { border-top: 0; }
+  details { border-top: 1px solid var(--line); }
+  details:first-of-type { border-top: 0; }
   summary {
     cursor: pointer; list-style: none;
-    padding: 16px 20px;
-    font-weight: 500;
+    padding: 16px 22px;
+    font-weight: 500; color: var(--ink);
     display: flex; justify-content: space-between; align-items: center; gap: 12px;
   }
   summary::-webkit-details-marker { display: none; }
   summary::after {
     content: "";
     width: 8px; height: 8px; flex: none;
-    border-right: 2.5px solid var(--label-3);
-    border-bottom: 2.5px solid var(--label-3);
+    border-right: 2.5px solid var(--gold);
+    border-bottom: 2.5px solid var(--gold);
     transform: rotate(45deg);
     transition: transform .2s ease;
   }
+  details[open] summary { color: var(--navy); font-weight: 600; }
   details[open] summary::after { transform: rotate(-135deg); }
-  details .answer { padding: 0 20px 18px; color: var(--label-2); font-size: 16px; }
+  details .answer { padding: 0 22px 18px; color: var(--ink-2); font-size: 16px; }
   details .answer p { margin: 0 0 8px; }
   details .answer p:last-child { margin: 0; }
+  .faq { padding-bottom: 6px; }
 
-  footer { text-align: center; padding: 0 20px max(36px, env(safe-area-inset-bottom)); color: var(--label-3); font-size: 14px; }
+  footer {
+    text-align: center;
+    padding: 0 20px max(34px, env(safe-area-inset-bottom));
+    color: rgba(255,255,255,.72); font-size: 13.5px; line-height: 1.7;
+  }
+  footer b { color: #fff; font-weight: 600; }
+  footer .gold { color: var(--gold); }
 
   @media (max-width: 520px) {
-    main { padding-top: 28px; }
+    main { padding-top: 22px; }
     .row { flex-direction: column; gap: 0; align-items: flex-start; }
     .row .v { text-align: left; }
     .btn { width: 100%; min-width: 0; }
+    .bar span { font-size: 14px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 
-<div class="backdrop" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-
-<div class="nav-wrap">
-  <div class="nav glass">
-    <span class="mark" aria-hidden="true">
-      <svg width="18" height="18" viewBox="0 0 34 34">
-        <rect x="9" y="9" width="16" height="16" rx="3" fill="none" stroke="#fff" stroke-width="2.6"/>
-        <path d="M13 4v5M17 4v5M21 4v5M13 25v5M17 25v5M21 25v5M4 13h5M4 17h5M4 21h5M25 13h5M25 17h5M25 21h5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
-      </svg>
-    </span>
-    <span id="org-name">ติดตั้งเฟิร์มแวร์</span>
+<div class="bar-wrap">
+  <div class="bar">
+    <i class="logo-mini" role="img" aria-label="KEN Develop"></i>
+    <span id="org-name">KEN Develop (Thailand) Co., Ltd.</span>
   </div>
 </div>
 
 <main>
-  <h1>ติดตั้งเฟิร์มแวร์ลงอุปกรณ์ ESP32</h1>
-  <p class="lead">ทำผ่านเบราว์เซอร์ได้ทันที ไม่ต้องติดตั้งโปรแกรมเพิ่ม เสียบอุปกรณ์ด้วยสาย USB แล้วกดติดตั้ง</p>
+  <section class="card hero">
+    <div class="logo" role="img" aria-label="โลโก้ KEN Develop"></div>
+    <p class="eyebrow">Firmware Installer</p>
+    <h1>ติดตั้งเฟิร์มแวร์ลงอุปกรณ์ ESP32</h1>
+    <p class="lead">ทำผ่านเบราว์เซอร์ได้ทันที ไม่ต้องติดตั้งโปรแกรมเพิ่ม เสียบอุปกรณ์ด้วยสาย USB แล้วกดติดตั้ง</p>
+  </section>
 
-  <section class="group glass" aria-label="รายละเอียดการติดตั้ง">
+  <section class="card" aria-label="รายละเอียดการติดตั้ง">
     <div class="row"><span class="k">เฟิร์มแวร์</span><span class="v" id="fw-name">เวอร์ชันล่าสุด</span></div>
     <div class="row"><span class="k">เวอร์ชัน</span><span class="v" id="fw-version">ดูจากไฟล์ manifest.json</span></div>
     <div class="row"><span class="k">อุปกรณ์ที่รองรับ</span><span class="v">ESP32</span></div>
@@ -265,28 +257,34 @@
     </div>
   </section>
 
-  <h2>ขั้นตอนการติดตั้ง</h2>
-  <ol class="steps group glass">
-    <li>
-      <b>เสียบอุปกรณ์ด้วยสาย USB</b>
-      <p>ใช้สายที่ส่งข้อมูลได้ สายที่ชาร์จไฟอย่างเดียวจะไม่ถูกตรวจพบ และเสียบตรงเข้าเครื่อง ไม่ผ่านฮับ</p>
-    </li>
-    <li>
-      <b>กด “ติดตั้งเฟิร์มแวร์” แล้วเลือกพอร์ต</b>
-      <p>เลือกรายการที่มีชื่อ usbserial หรือ USB Serial จากนั้นกด Connect</p>
-    </li>
-    <li>
-      <b>ยืนยันและรอจนเสร็จ</b>
-      <p>ใช้เวลาประมาณ 1–3 นาที หากค้างตอนเชื่อมต่อ ให้กดปุ่ม <kbd>BOOT</kbd> บนอุปกรณ์ค้างไว้จนเริ่มเขียนข้อมูล</p>
-    </li>
-    <li>
-      <b>ตรวจสอบหลังติดตั้ง</b>
-      <p>ปิดหน้านี้ก่อนเปิด Serial Monitor เพื่อไม่ให้พอร์ตซ้อนกัน แล้วกดปุ่ม <kbd>EN</kbd> บนอุปกรณ์หนึ่งครั้งเพื่อรีสตาร์ท</p>
-    </li>
-  </ol>
+  <section class="card">
+    <h2>ขั้นตอนการติดตั้ง</h2>
+    <ol class="steps">
+      <li>
+        <b>เสียบอุปกรณ์ด้วยสาย USB</b>
+        <p>ใช้สายที่ส่งข้อมูลได้ สายที่ชาร์จไฟอย่างเดียวจะไม่ถูกตรวจพบ และเสียบตรงเข้าเครื่อง ไม่ผ่านฮับ</p>
+      </li>
+      <li>
+        <b>กด “ติดตั้งเฟิร์มแวร์” แล้วเลือกพอร์ต</b>
+        <p>เลือกรายการที่มีชื่อ usbserial หรือ USB Serial จากนั้นกด Connect</p>
+      </li>
+      <li>
+        <b>ยืนยันและรอจนเสร็จ</b>
+        <p>ใช้เวลาประมาณ 1–3 นาที หากค้างตอนเชื่อมต่อ ให้กดปุ่ม <kbd>BOOT</kbd> บนอุปกรณ์ค้างไว้จนเริ่มเขียนข้อมูล</p>
+      </li>
+      <li>
+        <b>ตั้งค่า WiFi ของอุปกรณ์</b>
+        <p>เมื่อติดตั้งเสร็จ ไฟ LED จะกะพริบ 3 ครั้ง แล้วอุปกรณ์เปิด WiFi ชื่อ <kbd>ESP32-Setup</kbd> ให้เชื่อมต่อด้วยมือถือ เลือก WiFi จริงของคุณแล้วกรอกรหัสผ่าน จากนั้นอุปกรณ์จะอัพเดตเฟิร์มแวร์ใหม่ให้เองอัตโนมัติ</p>
+      </li>
+      <li>
+        <b>ตรวจสอบหลังติดตั้ง</b>
+        <p>ปิดหน้านี้ก่อนเปิด Serial Monitor เพื่อไม่ให้พอร์ตซ้อนกัน แล้วกดปุ่ม <kbd>EN</kbd> บนอุปกรณ์หนึ่งครั้งเพื่อรีสตาร์ท</p>
+      </li>
+    </ol>
+  </section>
 
-  <h2>แก้ไขปัญหาเบื้องต้น</h2>
-  <div class="group glass">
+  <section class="card faq">
+    <h2>แก้ไขปัญหาเบื้องต้น</h2>
     <details>
       <summary>ขึ้นว่า “Failed to initialize”</summary>
       <div class="answer">
@@ -317,13 +315,22 @@
         <p>เปิด Serial Monitor ที่ 115200 baud แล้วกดปุ่ม EN หากพบข้อความ flash read err ให้สร้างไฟล์เฟิร์มแวร์ใหม่ด้วย Flash Frequency 40MHz และ Flash Mode DIO แล้วติดตั้งอีกครั้ง</p>
       </div>
     </details>
-  </div>
+    <details>
+      <summary>ไม่เห็น WiFi ชื่อ ESP32-Setup</summary>
+      <div class="answer">
+        <p>อุปกรณ์อาจเคยตั้งค่า WiFi ไว้แล้วและต่อเน็ตได้เอง หากต้องการตั้งค่าใหม่ ให้เสียบไฟแล้วกดปุ่ม <kbd>BOOT</kbd> ค้าง 3 วินาทีภายใน 5 วินาทีแรกหลังเปิดเครื่อง (ห้ามกดค้างตั้งแต่ตอนจ่ายไฟ) หรือรอให้ WiFi เดิมหลุดเกิน 2 นาที</p>
+      </div>
+    </details>
+  </section>
 </main>
 
-<footer>ใช้งานด้วย ESP Web Tools · เปิดผ่าน Chrome หรือ Edge บนคอมพิวเตอร์เท่านั้น</footer>
+<footer>
+  <b>KEN Develop (Thailand) Co., Ltd.</b><br>
+  <span class="gold">&copy; 2026</span> สงวนลิขสิทธิ์ · ใช้งานด้วย ESP Web Tools · เปิดผ่าน Chrome หรือ Edge บนคอมพิวเตอร์เท่านั้น
+</footer>
 
 <script>
-  // ตั้งชื่อหน่วยงานที่แถบด้านบน (เว้นว่างไว้จะใช้ข้อความมาตรฐาน)
+  // ตั้งชื่อหน่วยงานที่แถบด้านบน (เว้นว่างไว้จะใช้ชื่อบริษัทตามค่าเริ่มต้น)
   var ORG_NAME = "";
   if (ORG_NAME) document.getElementById("org-name").textContent = ORG_NAME;
 
